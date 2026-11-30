@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Lộ trình Thạc sĩ AI tại Đức</title>
+  <style>
+    @page { size: A4; margin: 12mm 12mm 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1c2430;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      background: #e7edf2;
+    }
+    .sheet {
+      max-width: 980px;
+      margin: 28px auto 48px;
+      padding: 32px 36px 36px;
+      background: #fff;
+      border: 1px solid #d5dee6;
+      border-radius: 12px;
+    }
+    h1 {
+      font-size: 22pt;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+      color: #16324a;
+    }
+    h2 {
+      font-size: 13pt;
+      font-weight: 650;
+      margin: 0 0 10px;
+      color: #16324a;
+    }
+    p { margin: 0; }
+    .lead { color: #4d5b68; margin: 0 0 16px; max-width: 62em; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      border: 1px solid #d5dee6;
+      border-top: 3px solid #1f4b6e;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 9px 10px 10px;
+    }
+    .stat b { display: block; font-size: 12.5pt; font-weight: 650; color: #16324a; }
+    .stat span { display: block; color: #4d5b68; font-size: 8.5pt; margin-top: 3px; line-height: 1.35; }
+    .note {
+      border: 1px solid #d5dee6;
+      border-left: 4px solid #1f4b6e;
+      background: #f4f8fb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .note b { display: block; margin-bottom: 3px; color: #16324a; }
+    .timeline { margin-top: 4px; }
+    .phase {
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      column-gap: 28px;
+      padding: 12px 4px 12px 8px;
+      border-top: 1px solid #e3eaf0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .when {
+      padding-left: 22px;
+      font-weight: 650;
+      color: #16324a;
+      line-height: 1.35;
+      position: relative;
+    }
+    .when::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.35em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1f4b6e;
+      box-shadow: 0 0 0 3px #e7f0f7;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 20px;
+      align-items: start;
+    }
+    .cols p + p { margin-top: 4px; }
+    .outcome {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #d5dee6;
+      font-weight: 650;
+      color: #1f4b6e;
+    }
+    .packs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      margin-top: 10px;
+    }
+    .pack {
+      border: 1px solid #d5dee6;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 8px 10px 10px;
+    }
+    .pack b { display: block; margin-bottom: 4px; color: #16324a; }
+    .pack p + p { margin-top: 4px; }
+    .schools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .school {
+      border: 1px solid #d5dee6;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 12px 14px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .school h3 {
+      font-size: 11.5pt;
+      margin: 0 0 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #16324a;
+    }
+    .school h3 span { font-weight: 600; color: #1f4b6e; font-size: 9.5pt; white-space: nowrap; }
+    .school p + p { margin-top: 5px; }
+    .section { margin-top: 18px; }
+    @media print {
+      body { background: #fff; }
+      .sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+      }
+      .stat, .note, .school, .pack { background: #fff; }
+      .when::before { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="sheet">
+  <h1>Lộ trình Thạc sĩ AI tại Đức</h1>
+  <p class="lead">THWS (Würzburg-Schweinfurt) và TU Darmstadt, nhập học Xuân 2028. Hai cột trong mỗi giai đoạn chạy song song; dòng đậm là mốc phải chốt.</p>
+
+  <div class="stats">
+    <div class="stat"><b>28/02/2027</b><span>Hạn nộp hồ sơ APS tại Hà Nội</span></div>
+    <div class="stat"><b>5.0 → 7.0</b><span>IELTS tháng 3 là mốc; điểm nộp là tổng 7.0</span></div>
+    <div class="stat"><b>165</b><span>GRE Quant để miễn thi đầu vào Darmstadt</span></div>
+    <div class="stat"><b>15/01/2028</b><span>Hạn hồ sơ giấy và TUCaN</span></div>
+  </div>
+
+  <div class="note">
+    <b>Việc làm và tiền chứng minh tài chính</b>
+    Giữ việc hiện tại đến khi mở tài khoản phong tỏa, khoảng tháng 01/2028. Vẫn ôn phỏng vấn xin việc để thu nhập không đứt. Ngày 15/02/2027 có 85 triệu. Mỗi tháng sau đó để dành 15 triệu, nên đến giữa tháng 01/2028 có khoảng 250 triệu tiền mình. Tài khoản phong tỏa phải nhận đủ cả năm, không phải chỉ nhận khoản vay. Mức công bố cho năm 2027 là 992 euro mỗi tháng, tức 11.904 euro. Theo giá bán euro của Vietcombank ngày 30/11/2026 là 29.091 đồng, số đó khoảng 346 triệu. Trong 346 triệu này, khoảng 146 triệu lấy từ tiền tiết kiệm và 200 triệu là tiền vay. Phần tiết kiệm còn lại, khoảng 100 triệu, để ngoài tài khoản phong tỏa cho phí chuyển tiền, vé và đặt cọc. Chỉ gom khoản vay vào lúc mở tài khoản, không tiêu trước. Mức cho năm 2028 được công bố chậm nhất ngày 31/08/2027 và có thể cao hơn.
+  </div>
+
+  <div class="note">
+    <b>Ba cửa IELTS</b>
+    Tháng 3/2027 thi lần 1, mục tiêu tổng 5.0. Nửa đầu tháng 9/2027 thi lần 2, mục tiêu tổng 7.0. Nếu chưa đủ, nửa đầu tháng 10 thi lại toàn bộ, hoặc One Skill Retake khi chỉ thiếu một kỹ năng. Không ghép band của hai lần thi đầy đủ. Chứng chỉ cần có trước 15/11/2027 để nộp THWS, và trước 15/01/2028 để nộp TU Darmstadt.
+  </div>
+
+  <h2>Từ APS đến ngày bay</h2>
+  <div class="timeline">
+
+  <section class="phase">
+    <div class="when">Trước 28/02/2027</div>
+    <div>
+      <div class="cols">
+        <div><p>Chưa cần học tiếng Đức. THWS và TU Darmstadt đều không bắt buộc tiếng Đức đầu vào.</p></div>
+        <div>
+          <p>Nộp hồ sơ đăng ký thẩm tra APS tại Hà Nội.</p>
+          <p>Chưa cần bằng IELTS khi nộp đơn này.</p>
+        </div>
+      </div>
+      <p class="outcome">Đăng ký APS đúng hạn đợt Xuân; sẵn sàng thi IELTS.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">03/2027</div>
+    <div>
+      <div class="cols">
+        <div>
+          <p>16/03/2027: thi IELTS Academic trên máy tại Hà Nội. Mục tiêu tổng 5.0.</p>
+          <p>Bài này chỉ để đo trình độ tiếng Anh trước APS, chưa dùng để nộp trường. Xem band Speaking.</p>
+        </div>
+        <div><p>Chưa ôn dồn các môn. Việc ôn lập trình bắt đầu từ đầu tháng 4.</p></div>
+      </div>
+      <p class="outcome">Có bảng điểm Speaking trước tháng 4. Biết mình nói tiếng Anh đến đâu.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">01/04/2027 – ngày APS</div>
+    <div>
+      <div class="cols">
+        <div>
+          <p>Ôn lại toàn bộ kiến thức lập trình trên bảng điểm đại học. Không ôn theo việc làm.</p>
+          <p>Với mỗi môn: nói được môn học gì, nêu khái niệm chính, và làm được một bài ngắn.</p>
+          <p>Dùng kết quả Speaking ngày 16/03 để luyện giải thích các môn đó bằng tiếng Anh.</p>
+          <p>Song song: đi làm và ôn phỏng vấn xin việc. Không nghỉ việc trong giai đoạn này.</p>
+        </div>
+        <div>
+          <p>Chuẩn bị cả phần viết ngắn và phần hỏi miệng của APS.</p>
+          <p>Tháng 05/2027: dự thi tại Đại sứ quán Đức, Hà Nội. Ngày giờ có trong email triệu tập.</p>
+          <p>Chưa bắt đầu GRE cho đến khi xong buổi này.</p>
+        </div>
+      </div>
+      <p class="outcome">Đỗ APS.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">06/2027 – 08/2027</div>
+    <div>
+      <div class="cols">
+        <div>
+          <p>Cuối tháng 5, sau APS: bắt đầu GRE. Ngưỡng miễn thi đầu vào TU Darmstadt là Verbal từ 155, Quant từ 165, Writing từ 3.5.</p>
+          <p>Tháng 08/2027: thi GRE lần 1 tại IIG Việt Nam, Hà Nội.</p>
+          <p>Giữa tháng 08/2027: thi thử IELTS. Chỉ đặt lịch lần 2 khi bài thử đã sát tổng 7.0.</p>
+        </div>
+        <div>
+          <p>Tháng 06/2027: nhận bản cứng chứng chỉ APS.</p>
+          <p>Tháng 07–08/2027: điền phiếu tự đánh giá của TU Darmstadt để tự đếm khoảng 60 ECTS lõi. Phiếu này không nộp. Xin đề cương chính thức các môn dùng trong bảng đó (Toán, Ngôn ngữ hình thức và Ôtômat, Modeling/Semantics) để dịch và nộp cùng hồ sơ.</p>
+        </div>
+      </div>
+      <p class="outcome">Có chứng chỉ APS, bảng đối chiếu môn, đề cương đã xin từ trường và điểm GRE đợt 1.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">09/2027</div>
+    <div>
+      <div class="cols">
+        <div>
+          <p>Nửa đầu tháng: thi IELTS Academic lần 2 trên máy. Mục tiêu tổng 7.0 cho TU Darmstadt.</p>
+          <p>Thi lại GRE nếu lần 1 chưa đủ ngưỡng miễn thi. Cách lần 1 ít nhất 21 ngày.</p>
+        </div>
+        <div>
+          <p>Đầu tháng: nếu chứng chỉ APS không phủ trọn bằng cử nhân, nộp APS, bằng và bảng điểm lên Uni-assist để xin Master VPD cho đúng THWS (4–6 tuần). APS đủ thì bỏ bước này.</p>
+          <p>Gửi điểm Official GRE từ ETS sang mã trường TU Darmstadt.</p>
+        </div>
+      </div>
+      <p class="outcome">Có IELTS lần 2. Đủ 7.0 thì chốt bảng điểm này để nộp cả hai trường.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">10/2027 – 11/2027</div>
+    <div>
+      <div class="cols">
+        <div>
+          <p>Soạn CV kỹ thuật, nhấn 3 năm Java / Healthcare IT, và thư động lực (SOP).</p>
+          <p>Học tiếng Đức A1. Không bắt buộc đầu vào; giúp sinh hoạt và xin việc làm thêm.</p>
+          <p>Nếu IELTS tháng 9 chưa tổng 7.0: nửa đầu tháng 10 thi lại toàn bộ. Chỉ thiếu một band và bài tháng 9 thi trên máy thì dùng One Skill Retake trong 60 ngày.</p>
+        </div>
+        <div>
+          <p>Tháng 10/2027: nộp hồ sơ THWS online ngay khi cổng mở. Lịch hiện tại của trường là 15/10–15/12; người ngoài EU nên nộp đủ trước 15/11. Form đúng của Xuân 2028 mới tính.</p>
+          <p>Cùng lúc chuẩn bị bộ giấy TU Darmstadt. Cổng TUCaN mở 01/12/2027, hạn giấy tới trường là 15/01/2028.</p>
+        </div>
+      </div>
+      <div class="packs">
+        <div class="pack">
+          <b>Hồ sơ THWS, nộp online</b>
+          <p>Đơn của khoa: tải đúng bản Xuân 2028, điền trên máy, không viết tay, không sửa khung. Kê môn toán tối thiểu 20 tín chỉ và môn tin tối thiểu 15 tín chỉ. Tên môn theo đề cương, số tín chỉ và điểm chép đúng bảng điểm, kèm thang điểm của trường. Ghi tên luận văn, tóm tắt ngắn, link bài PDF, và link GitHub hoặc GitLab chứa mã do mình viết.</p>
+          <p>APS nếu chứng chỉ xét trọn bằng cử nhân. Dùng file DigZert hoặc bản cứng nhận khoảng tháng 6/2027. Master VPD chỉ cần khi APS không phủ hết bằng, và VPD phải cấp cho đúng Technische Hochschule Würzburg-Schweinfurt.</p>
+          <p>IELTS: tải bảng điểm từ tài khoản thi. Bằng đại học, bảng điểm đại học, bằng tốt nghiệp THPT và học bạ: xin bản từ trường và trường cấp 3. Giấy chỉ có tiếng Việt thì kèm bản dịch tiếng Anh hoặc tiếng Đức được chứng thực. Hộ chiếu hoặc căn cước, trang có ảnh. Phí hồ sơ 50 euro.</p>
+        </div>
+        <div class="pack">
+          <b>Hồ sơ TU Darmstadt, bản sao thường</b>
+          <p>Mỗi giấy tiếng Việt gồm bản gốc và bản dịch chứng thực. Bản photo để gửi là bản sao thường. Bản dịch do Đại sứ quán Đức chứng thực, hoặc do dịch giả tuyên thệ tại Đức. Tháng 10–11 làm xong phần này để tháng 12 chỉ việc nộp.</p>
+          <p>Bằng cử nhân, bảng điểm từng kỳ hoặc bảng tổng, bằng tốt nghiệp THPT và học bạ, hộ chiếu, IELTS, APS. GRE không in: ETS gửi tới mã trường 2249, mã khoa 0402.</p>
+          <p>Đề cương các môn dùng để chứng minh khoảng 60 ECTS lõi: xin bản chính thức của trường, gồm tên môn, tín chỉ, mục tiêu và nội dung, rồi dịch chứng thực. Không nộp phiếu tự đánh giá. Không gửi đề cương qua email để xin duyệt trước. Danh sách cuối cùng hiện trong TUCaN sau khi nộp online. Nếu cổng tạo tờ bìa, tờ đó phải tới trường trước 15/01/2028.</p>
+        </div>
+      </div>
+      <p class="outcome">Đã nộp THWS. Bộ giấy TU Darmstadt đã dịch và sẵn sàng gửi.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">12/2027 – 15/01/2028</div>
+    <div>
+      <div class="cols">
+        <div><p>Ôn nền tảng AI, Toán và Khoa học máy tính, phòng trường hợp TU Darmstadt yêu cầu bài thi đầu vào trực tuyến khi GRE chỉ sát sàn.</p></div>
+        <div>
+          <p>Nộp hồ sơ online qua cổng TUCaN (GRE, đề cương môn, IELTS, APS) và gửi bộ hồ sơ giấy sang Đức trước 15/01/2028. Phiếu tự đánh giá không đưa vào bộ này.</p>
+          <p>Cuối tháng 12/2027: thường nhận thư mời nhập học sớm từ THWS.</p>
+        </div>
+      </div>
+      <p class="outcome">Nộp xong TU Darmstadt và có thư báo đỗ đầu tiên.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">01/2028 – 02/2028</div>
+    <div>
+      <div class="cols">
+        <div><p>Liên hệ giáo sư hoặc lab để xin vị trí trợ lý nghiên cứu (HiWi).</p></div>
+        <div>
+          <p>Tháng 01/2028: nộp đủ khoảng 346 triệu vào tài khoản phong tỏa, gồm khoảng 146 triệu tiền tiết kiệm và 200 triệu vay người thân. Rồi nộp visa bằng thư mời THWS. Không chờ kết quả TU Darmstadt.</p>
+          <p>Tháng 02/2028: nhận kết quả TU Darmstadt. Nếu đỗ và chọn trường này, dùng visa đã có để sang Đức rồi làm thủ tục đổi trường.</p>
+        </div>
+      </div>
+      <p class="outcome">Có visa du học Đức. Chốt phòng trọ hoặc ký túc xá.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">03/2028 – 04/2028</div>
+    <div>
+      <div class="cols">
+        <div><p>Nhập học và hòa nhập cuộc sống tại Đức.</p></div>
+        <div>
+          <p>Giữa tháng 03/2028: bay nếu chọn THWS.</p>
+          <p>Đầu tháng 04/2028: bay nếu chọn TU Darmstadt.</p>
+        </div>
+      </div>
+      <p class="outcome">Bắt đầu chương trình Thạc sĩ AI tại Đức.</p>
+    </div>
+  </section>
+  </div>
+
+  <div class="section">
+    <h2>Hai cửa nhập học</h2>
+    <p class="lead">Xin visa theo thư THWS vào tháng 01/2028. Kết quả TU Darmstadt thường về tháng 02/2028; nếu chọn Darmstadt thì đổi trường sau khi đã sang Đức.</p>
+    <div class="schools">
+      <article class="school">
+        <h3>THWS <span>Giữa 03/2028</span></h3>
+        <p>Có VPD khoảng tháng 10/2027 thì nộp cổng trường ngay.</p>
+        <p>Thư mời nhập học thường tới cuối tháng 12/2027. Dùng thư này để mở tài khoản phong tỏa và nộp visa.</p>
+        <p>Bay giữa tháng 03/2028.</p>
+      </article>
+      <article class="school">
+        <h3>TU Darmstadt <span>Đầu 04/2028</span></h3>
+        <p>GRE để miễn thi đầu vào: Verbal từ 155, Quant từ 165, Writing từ 3.5. Kèm IELTS và APS.</p>
+        <p>Nộp TUCaN và hồ sơ giấy trước 15/01/2028. Kết quả khoảng tháng 02/2028.</p>
+        <p>Bay đầu tháng 04/2028. Visa đã xin bằng thư THWS vẫn dùng được, rồi làm thủ tục đổi trường.</p>
+      </article>
+    </div>
+  </div>
+</main>
+</body>
+</html>
