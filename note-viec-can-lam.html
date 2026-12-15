@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Việc cần làm</title>
+  <style>
+    @page { size: A4; margin: 12mm 12mm 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1c2430;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      background: #e7edf2;
+    }
+    .sheet {
+      max-width: 980px;
+      margin: 28px auto 48px;
+      padding: 32px 36px 36px;
+      background: #fff;
+      border: 1px solid #d5dee6;
+      border-radius: 12px;
+    }
+    h1 {
+      font-size: 22pt;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+      color: #16324a;
+    }
+    h2 {
+      font-size: 13pt;
+      font-weight: 650;
+      margin: 0 0 10px;
+      color: #16324a;
+    }
+    p { margin: 0; }
+    a { color: #1f4b6e; }
+    .lead { color: #4d5b68; margin: 0 0 16px; max-width: 62em; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      border: 1px solid #d5dee6;
+      border-top: 3px solid #1f4b6e;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 9px 10px 10px;
+    }
+    .stat b { display: block; font-size: 12.5pt; font-weight: 650; color: #16324a; }
+    .stat span { display: block; color: #4d5b68; font-size: 8.5pt; margin-top: 3px; line-height: 1.35; }
+    .note {
+      border: 1px solid #d5dee6;
+      border-left: 4px solid #1f4b6e;
+      background: #f4f8fb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .note b { display: block; margin-bottom: 3px; color: #16324a; }
+    .note p + p { margin-top: 3px; }
+    .phase {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      column-gap: 28px;
+      padding: 14px 4px 14px 8px;
+      border-top: 1px solid #e3eaf0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .when {
+      padding-left: 22px;
+      font-weight: 650;
+      color: #16324a;
+      line-height: 1.35;
+      position: relative;
+    }
+    .when::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.35em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1f4b6e;
+      box-shadow: 0 0 0 3px #e7f0f7;
+    }
+    .task b { display: block; margin-bottom: 4px; color: #16324a; }
+    .task p + p { margin-top: 4px; }
+    .rhythm {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #d5dee6;
+      font-weight: 650;
+      color: #1f4b6e;
+    }
+    @media print {
+      body { background: #fff; }
+      .sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+      }
+      .stat, .note { background: #fff; }
+      .when::before { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="sheet">
+  <h1>Việc cần làm</h1>
+  <p class="lead">Song song với lộ trình thạc sĩ. Tiếng Anh và system design chạy mỗi ngày. DevOps, APS và phần đọc AI dồn vào cuối tuần.</p>
+
+  <div class="stats">
+    <div class="stat"><b>98 ngày</b><span>Tiếng Anh, ngày nào cũng review</span></div>
+    <div class="stat"><b>Sáng và tối</b><span>Khung cố định cho tiếng Anh</span></div>
+    <div class="stat"><b>Cuối tuần</b><span>DevOps, APS, đọc thêm AI</span></div>
+    <div class="stat"><b>Thứ 5</b><span>DSA, một chuyên đề mỗi tuần</span></div>
+  </div>
+
+  <div class="note">
+    <b>Làm ngay</b>
+    <p>Chạy xong task: check con medication lên và chạy data.</p>
+    <p>Check lại flow CI/CD một lượt.</p>
+    <p>Nhắn anh Phúc.</p>
+  </div>
+
+  <h2>Sáu mảng</h2>
+
+  <section class="phase">
+    <div class="when">Mỗi ngày</div>
+    <div class="task">
+      <b>1. Tiếng Anh</b>
+      <p>98 ngày. Ngày nào cũng phải vào review.</p>
+      <p>Tạo lộ trình học hằng ngày và check các dạng bài.</p>
+      <p>Lên lịch thi thử và tham khảo kinh nghiệm trên các hội nhóm.</p>
+      <p class="rhythm">Sáng sớm và tối khuya, đều đặn. Tăng cường vào cuối tuần.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">Cuối tuần</div>
+    <div class="task">
+      <b>2. DevOps, CI/CD</b>
+      <p>Nghiên cứu, đọc tool, làm thông luồng cho flow CI/CD hiện tại.</p>
+      <p>Chạy task hằng ngày và một số nghiệp vụ hằng ngày.</p>
+      <p>Tìm và đọc các khóa học về các tool này, cùng các vấn đề network.</p>
+      <p>Dựa vào các vấn đề đã nhắn, dùng Cursor dựng cụm server làm lab và học từ các issue, công nghệ trên YouTube của Đức Anh.</p>
+      <p class="rhythm">Chỉ làm sâu vào cuối tuần. Ở công ty thì tranh thủ đọc, tìm hiểu và làm task.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">Sau Tết</div>
+    <div class="task">
+      <b>3. Ôn phỏng vấn APS</b>
+      <p>Liên hệ anh Quý Phạm về hồ sơ: <a href="https://www.messenger.com/e2ee/t/1685294253082664">Messenger</a>. Hỏi xem bằng hiện tại có ổn không khi apply TU Darmstadt. Thỉnh thoảng liên hệ lại để nắm tình hình.</p>
+      <p>Lên trường xin bảng điểm, giấy tờ, công chứng và tóm tắt học phần.</p>
+      <p class="rhythm">Sau Tết lên trường xin ngay. Sau đó ôn cuối tuần, ở thư viện hoặc cafe.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">Mỗi ngày ở công ty</div>
+    <div class="task">
+      <b>4. System design</b>
+      <p>Học theo khóa học và document.</p>
+      <p>Dùng Cursor để demo. Demo phải có test.</p>
+      <p class="rhythm">Làm trong giờ ở công ty, mỗi ngày.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">Thứ 5</div>
+    <div class="task">
+      <b>5. DSA</b>
+      <p>Mỗi thứ 5 luyện một chuyên đề.</p>
+      <p>Mỗi ngày làm một bài và commit lên GitHub.</p>
+      <p class="rhythm">Chuyên đề theo tuần. Bài tập và commit theo ngày.</p>
+    </div>
+  </section>
+
+  <section class="phase">
+    <div class="when">Thứ 2 và thứ 3</div>
+    <div class="task">
+      <b>6. AI</b>
+      <p>Học vào thứ 2 và thứ 3.</p>
+      <p>Cuối tuần đọc thêm về AI từ các khóa học video.</p>
+      <p>Thi thêm chứng chỉ và đọc blog trên LinkedIn về cách dùng AI agent.</p>
+      <p class="rhythm">Hai buổi trong tuần, phần đọc dồn vào cuối tuần.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

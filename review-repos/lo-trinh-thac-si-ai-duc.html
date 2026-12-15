@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>lo-trinh-thac-si-ai-duc</title>
+  <style>
+    @page { size: A4; margin: 12mm 12mm 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1c2430; font-size: 10.5pt; line-height: 1.5; background: #e7edf2; }
+    .sheet { max-width: 980px; margin: 28px auto 48px; padding: 32px 36px 36px; background: #fff; border: 1px solid #d5dee6; border-radius: 12px; }
+    h1 { font-size: 22pt; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; color: #16324a; }
+    h2 { font-size: 13pt; font-weight: 650; margin: 18px 0 10px; color: #16324a; }
+    p { margin: 0; }
+    a { color: #1f4b6e; }
+    .lead { color: #4d5b68; margin: 0 0 16px; }
+    .back { display: inline-block; margin-bottom: 10px; font-size: 9.5pt; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { border: 1px solid #d5dee6; border-top: 3px solid #1f4b6e; background: #f7fafc; border-radius: 8px; padding: 9px 10px 10px; }
+    .stat b { display: block; font-size: 12pt; font-weight: 650; color: #16324a; }
+    .stat span { display: block; color: #4d5b68; font-size: 8.5pt; margin-top: 3px; line-height: 1.35; }
+    .note { border: 1px solid #d5dee6; border-left: 4px solid #1f4b6e; background: #f4f8fb; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+    .note b { display: block; margin-bottom: 3px; color: #16324a; }
+    .note p + p { margin-top: 4px; }
+    .phase { display: grid; grid-template-columns: 168px 1fr; column-gap: 28px; padding: 14px 4px 14px 8px; border-top: 1px solid #e3eaf0; break-inside: avoid; }
+    .when { padding-left: 22px; font-weight: 650; color: #16324a; line-height: 1.35; position: relative; }
+    .when::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 8px; height: 8px; border-radius: 50%; background: #1f4b6e; box-shadow: 0 0 0 3px #e7f0f7; }
+    .task b { display: block; margin-bottom: 4px; color: #16324a; }
+    .task p + p { margin-top: 4px; }
+    .rhythm { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #d5dee6; font-weight: 650; color: #1f4b6e; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { display: block; border: 1px solid #d5dee6; background: #f7fafc; border-radius: 8px; padding: 12px 14px; text-decoration: none; color: inherit; }
+    .card b { display: block; color: #16324a; margin-bottom: 4px; }
+    .card span { color: #4d5b68; }
+    @media print {
+      body { background: #fff; }
+      .sheet { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; }
+      .stat, .note, .card { background: #fff; }
+      .when::before { box-shadow: none; }
+    }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <a class="back" href="index.html">Tất cả repo</a>
+  <h1>lo-trinh-thac-si-ai-duc</h1>
+  <p class="lead">Lộ trình thạc sĩ AI, kỳ hè 2028, THWS và TU Darmstadt. Repo: <a href="https://github.com/Nghiendev/lo-trinh-thac-si-ai-duc">Nghiendev/lo-trinh-thac-si-ai-duc</a>.</p>
+  <div class="stats"><div class="stat"><b>Xuân 2028</b><span>Kỳ nhập học đang nhắm</span></div><div class="stat"><b>APS</b><span>Tháng 5/2027, ôn môn trên bảng điểm</span></div><div class="stat"><b>IELTS 7.0</b><span>Tháng 9/2027, điểm nộp trường</span></div><div class="stat"><b>GRE 165</b><span>Quant để miễn thi Darmstadt</span></div></div>
+  <div class="note"><b>Repo này là gì</b><p>File kế hoạch đã được Cursor lập từ bảng mốc bạn đưa, rồi chỉnh theo lịch APS, IELTS, GRE, tiền tài khoản phong tỏa và ngày nghỉ Tết.</p><p>Trang chi tiết nằm ở lo-trinh-thac-si-ai-duc.html cạnh thư mục này. Trang này chỉ ghi việc còn phải giữ khi review.</p></div>
+  <h2>Việc còn lại</h2><section class="phase"><div class="when">Mỗi ngày</div><div class="task"><b>Tiếng Anh</b><p>98 ngày, sáng sớm và tối khuya. Review dạng bài và đặt lịch thi thử.</p><p class="rhythm">Tăng cường vào cuối tuần.</p></div></section><section class="phase"><div class="when">04–05/2027</div><div class="task"><b>APS</b><p>Ôn môn lập trình trên bảng điểm đại học, luyện giải thích bằng tiếng Anh.</p><p>Sau Tết lên trường xin bảng điểm, công chứng và tóm tắt học phần. Hỏi anh Quý Phạm bằng hiện tại có khớp TU Darmstadt không.</p><p class="rhythm">Chưa bắt đầu GRE trước khi xong APS.</p></div></section><section class="phase"><div class="when">10/2027</div><div class="task"><b>Hai bộ hồ sơ</b><p>THWS nộp online: đơn khoa, APS, IELTS, bằng, bảng điểm, học bạ, bản dịch chứng thực.</p><p>TU Darmstadt chuẩn bị bản sao thường và bản dịch chứng thực. Đề cương môn nộp nếu TUCaN yêu cầu. Phiếu tự đánh giá chỉ để tự đếm, không nộp.</p><p class="rhythm">Có thể thêm RPTU trước 31/10/2027 và HPI từ 01/11 đến 01/12/2027.</p></div></section>
+</main>
+</body>
+</html>

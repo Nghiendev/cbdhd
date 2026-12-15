@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>dsa-study</title>
+  <style>
+    @page { size: A4; margin: 12mm 12mm 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1c2430; font-size: 10.5pt; line-height: 1.5; background: #e7edf2; }
+    .sheet { max-width: 980px; margin: 28px auto 48px; padding: 32px 36px 36px; background: #fff; border: 1px solid #d5dee6; border-radius: 12px; }
+    h1 { font-size: 22pt; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; color: #16324a; }
+    h2 { font-size: 13pt; font-weight: 650; margin: 18px 0 10px; color: #16324a; }
+    p { margin: 0; }
+    a { color: #1f4b6e; }
+    .lead { color: #4d5b68; margin: 0 0 16px; }
+    .back { display: inline-block; margin-bottom: 10px; font-size: 9.5pt; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { border: 1px solid #d5dee6; border-top: 3px solid #1f4b6e; background: #f7fafc; border-radius: 8px; padding: 9px 10px 10px; }
+    .stat b { display: block; font-size: 12pt; font-weight: 650; color: #16324a; }
+    .stat span { display: block; color: #4d5b68; font-size: 8.5pt; margin-top: 3px; line-height: 1.35; }
+    .note { border: 1px solid #d5dee6; border-left: 4px solid #1f4b6e; background: #f4f8fb; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+    .note b { display: block; margin-bottom: 3px; color: #16324a; }
+    .note p + p { margin-top: 4px; }
+    .phase { display: grid; grid-template-columns: 168px 1fr; column-gap: 28px; padding: 14px 4px 14px 8px; border-top: 1px solid #e3eaf0; break-inside: avoid; }
+    .when { padding-left: 22px; font-weight: 650; color: #16324a; line-height: 1.35; position: relative; }
+    .when::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 8px; height: 8px; border-radius: 50%; background: #1f4b6e; box-shadow: 0 0 0 3px #e7f0f7; }
+    .task b { display: block; margin-bottom: 4px; color: #16324a; }
+    .task p + p { margin-top: 4px; }
+    .rhythm { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #d5dee6; font-weight: 650; color: #1f4b6e; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { display: block; border: 1px solid #d5dee6; background: #f7fafc; border-radius: 8px; padding: 12px 14px; text-decoration: none; color: inherit; }
+    .card b { display: block; color: #16324a; margin-bottom: 4px; }
+    .card span { color: #4d5b68; }
+    @media print {
+      body { background: #fff; }
+      .sheet { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; }
+      .stat, .note, .card { background: #fff; }
+      .when::before { box-shadow: none; }
+    }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <a class="back" href="index.html">Tất cả repo</a>
+  <h1>dsa-study</h1>
+  <p class="lead">Bản học của Coding Interview University, kèm ghi chú DSA theo ngày. Repo: <a href="https://github.com/Nghiendev/dsa-study">Nghiendev/dsa-study</a>.</p>
+  <div class="stats"><div class="stat"><b>Day 1–8</b><span>Đã có bài và mô phỏng</span></div><div class="stat"><b>Thứ 5</b><span>Một chuyên đề mỗi tuần</span></div><div class="stat"><b>Mỗi ngày</b><span>Một bài, commit GitHub</span></div><div class="stat"><b>Cả CS</b><span>Repo gốc rộng hơn DSA</span></div></div>
+  <div class="note"><b>Repo này là gì</b><p>Bạn nhờ rà concept Java, viết README, rồi vẽ mindmap cho cả chương trình Coding Interview University, không chỉ phần Java.</p><p>Repo gốc là khoa học máy tính cho phỏng vấn: máy tính, thuật toán, hệ điều hành, mạng, cơ sở dữ liệu, rồi mới tới luyện đề.</p><p>Bạn dành một ngày cho DSA, tạo folder day 1. Các commit sau thêm mô phỏng cho day 3–8 và làm rõ BFS với DFS ở day 7. Mỗi ngày có file bài LeetCode.</p></div>
+  <h2>Việc còn lại</h2><section class="phase"><div class="when">Thứ 5</div><div class="task"><b>Một chuyên đề</b><p>Chọn một mục trong mindmap của repo, đọc tài liệu được link ngay trong mục đó, ghi chú vào folder ngày mới.</p><p class="rhythm">Đánh dấu [x] trong file chương trình của repo khi xong mục, không đánh trong chat.</p></div></section><section class="phase"><div class="when">Mỗi ngày</div><div class="task"><b>Một bài</b><p>Làm một bài, commit message nói rõ ngày và dạng bài.</p><p>Day 1 đến day 8 đã có. Ngày tiếp theo là day 9.</p><p class="rhythm">Khớp mục DSA trong note việc cần làm.</p></div></section><section class="phase"><div class="when">Sau DSA</div><div class="task"><b>Các môn còn lại</b><p>Khi hết khối cấu trúc dữ liệu, chuyển sang hệ điều hành, mạng và cơ sở dữ liệu trong cùng repo.</p><p class="rhythm">Không học lại phần Java đã refactor nếu checklist mục đó đã đủ.</p></div></section>
+</main>
+</body>
+</html>

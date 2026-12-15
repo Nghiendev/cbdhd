@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>sql-learning</title>
+  <style>
+    @page { size: A4; margin: 12mm 12mm 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1c2430; font-size: 10.5pt; line-height: 1.5; background: #e7edf2; }
+    .sheet { max-width: 980px; margin: 28px auto 48px; padding: 32px 36px 36px; background: #fff; border: 1px solid #d5dee6; border-radius: 12px; }
+    h1 { font-size: 22pt; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; color: #16324a; }
+    h2 { font-size: 13pt; font-weight: 650; margin: 18px 0 10px; color: #16324a; }
+    p { margin: 0; }
+    a { color: #1f4b6e; }
+    .lead { color: #4d5b68; margin: 0 0 16px; }
+    .back { display: inline-block; margin-bottom: 10px; font-size: 9.5pt; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { border: 1px solid #d5dee6; border-top: 3px solid #1f4b6e; background: #f7fafc; border-radius: 8px; padding: 9px 10px 10px; }
+    .stat b { display: block; font-size: 12pt; font-weight: 650; color: #16324a; }
+    .stat span { display: block; color: #4d5b68; font-size: 8.5pt; margin-top: 3px; line-height: 1.35; }
+    .note { border: 1px solid #d5dee6; border-left: 4px solid #1f4b6e; background: #f4f8fb; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+    .note b { display: block; margin-bottom: 3px; color: #16324a; }
+    .note p + p { margin-top: 4px; }
+    .phase { display: grid; grid-template-columns: 168px 1fr; column-gap: 28px; padding: 14px 4px 14px 8px; border-top: 1px solid #e3eaf0; break-inside: avoid; }
+    .when { padding-left: 22px; font-weight: 650; color: #16324a; line-height: 1.35; position: relative; }
+    .when::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 8px; height: 8px; border-radius: 50%; background: #1f4b6e; box-shadow: 0 0 0 3px #e7f0f7; }
+    .task b { display: block; margin-bottom: 4px; color: #16324a; }
+    .task p + p { margin-top: 4px; }
+    .rhythm { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #d5dee6; font-weight: 650; color: #1f4b6e; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { display: block; border: 1px solid #d5dee6; background: #f7fafc; border-radius: 8px; padding: 12px 14px; text-decoration: none; color: inherit; }
+    .card b { display: block; color: #16324a; margin-bottom: 4px; }
+    .card span { color: #4d5b68; }
+    @media print {
+      body { background: #fff; }
+      .sheet { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; }
+      .stat, .note, .card { background: #fff; }
+      .when::before { box-shadow: none; }
+    }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <a class="back" href="index.html">Tất cả repo</a>
+  <h1>sql-learning</h1>
+  <p class="lead">Giáo trình SQL và nội bộ cơ sở dữ liệu, sinh từ mindmap, domain ShopMini. Repo: <a href="https://github.com/Nghiendev/sql-learning">Nghiendev/sql-learning</a>.</p>
+  <div class="stats"><div class="stat"><b>4 phase</b><span>Từ SQL nền đến kiến trúc phân tán</span></div><div class="stat"><b>ShopMini</b><span>Bài tập xuyên suốt</span></div><div class="stat"><b>3 cuốn</b><span>Đã nằm trong thư mục book</span></div><div class="stat"><b>Docker</b><span>docker-compose.yml để chạy lab</span></div></div>
+  <div class="note"><b>Repo này là gì</b><p>Bạn đưa mindmap, Cursor viết các phase tiếp theo rồi push. Sau đó bạn thêm sách và hỏi nên học cuốn nào trước.</p><p>Phase 1 là nền: mô hình quan hệ, chuẩn hóa, DDL, DML, SELECT, JOIN, nhóm, subquery, transaction, index, tooling, mini project.</p><p>Phase 2 là hiệu năng: window, CTE, view, EXPLAIN, index nâng cao, join, WAL, MVCC, backup. Phase 3 là nội bộ máy: process, page, B-tree, LSM, lock, IO, capacity. Phase 4 là kiến trúc: replica, Patroni, partition, shard, Redis, Mongo, OLAP, CDC.</p></div>
+  <h2>Việc còn lại</h2><section class="phase"><div class="when">Phase 1</div><div class="task"><b>Chạy ShopMini</b><p>Đọc 01 đến 12 theo mục lục. Chạy 01_schema.sql và 02_seed.sql. Làm bài trước khi xem đáp án cuối bài.</p><p class="rhythm">Xong mini project phase 1 rồi mới sang phase 2.</p></div></section><section class="phase"><div class="when">Phase 2–3</div><div class="task"><b>Sách đi cùng bài</b><p>SQL Performance Explained đi với EXPLAIN, index và join ở phase 2.</p><p>Database Internals đi với page, B-tree, LSM và WAL ở phase 3.</p><p>Designing Data-Intensive Applications đi với replica, partition và kiến trúc ở phase 4.</p><p class="rhythm">Đọc chương tương ứng với bài đang học, không đọc hết một cuốn rồi mới mở phase.</p></div></section><section class="phase"><div class="when">Lab</div><div class="task"><b>Giữ dữ liệu riêng</b><p>Dùng docker-compose.yml trong repo. Sách PDF trong book/ là tài liệu cá nhân, không đưa ra repo công khai.</p><p class="rhythm">Bạn đã hỏi cách giữ phần private khi thêm sách. Giữ PDF ngoài remote nếu repo sau này đổi quyền.</p></div></section>
+</main>
+</body>
+</html>

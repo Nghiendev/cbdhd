@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Tracklist kiến thức</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1c2430;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      background: #e7edf2;
+    }
+    .sheet {
+      max-width: 980px;
+      margin: 28px auto 64px;
+      padding: 32px 36px 40px;
+      background: #fff;
+      border: 1px solid #d5dee6;
+      border-radius: 12px;
+    }
+    h1 {
+      font-size: 22pt;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+      color: #16324a;
+    }
+    h2 {
+      font-size: 14pt;
+      font-weight: 650;
+      margin: 0;
+      color: #16324a;
+    }
+    h3 {
+      font-size: 11pt;
+      font-weight: 650;
+      margin: 14px 0 0;
+      color: #16324a;
+    }
+    p { margin: 0; }
+    a { color: #1f4b6e; }
+    .lead { color: #4d5b68; margin: 0 0 16px; max-width: 68em; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      border: 1px solid #d5dee6;
+      border-top: 3px solid #1f4b6e;
+      background: #f7fafc;
+      border-radius: 8px;
+      padding: 9px 10px 10px;
+    }
+    .stat b { display: block; font-size: 13pt; font-weight: 650; color: #16324a; }
+    .stat span { display: block; color: #4d5b68; font-size: 8.5pt; margin-top: 3px; line-height: 1.35; }
+    .note {
+      border: 1px solid #d5dee6;
+      border-left: 4px solid #1f4b6e;
+      background: #f4f8fb;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 0 0 12px;
+    }
+    .note b { display: block; margin-bottom: 3px; color: #16324a; }
+    .note p + p { margin-top: 4px; }
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #fff;
+      border: 1px solid #d5dee6;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .bar input[type="search"] {
+      flex: 1 1 220px;
+      border: 1px solid #d5dee6;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font: inherit;
+    }
+    .bar button, .jump a {
+      border: 1px solid #d5dee6;
+      background: #f7fafc;
+      color: #16324a;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 9.5pt;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .bar button.on { background: #1f4b6e; color: #fff; border-color: #1f4b6e; }
+    .meter { flex: 1 1 100%; height: 8px; background: #e3eaf0; border-radius: 99px; overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 0; background: #1f4b6e; }
+    .jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+    section.block { margin: 22px 0 8px; scroll-margin-top: 76px; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e3eaf0;
+    }
+    .head .count { color: #4d5b68; font-size: 9.5pt; white-space: nowrap; }
+    .blurb { color: #4d5b68; margin: 8px 0 4px; }
+    .item {
+      display: grid;
+      grid-template-columns: 22px 1fr auto;
+      gap: 8px;
+      align-items: start;
+      padding: 7px 4px;
+      border-top: 1px solid #eef3f6;
+    }
+    .item input { margin-top: 3px; width: 16px; height: 16px; }
+    .item .tag {
+      font-size: 8pt;
+      color: #6b7780;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    .item.done .txt { color: #7b8792; }
+    .links { margin-top: 8px; color: #4d5b68; font-size: 9.5pt; }
+    .links a { margin-right: 10px; }
+    @media (max-width: 720px) {
+      .sheet { margin: 0; padding: 18px 14px 32px; border-radius: 0; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .item { grid-template-columns: 22px 1fr; }
+      .item .tag { grid-column: 2; }
+    }
+    @media print {
+      body { background: #fff; }
+      .sheet { max-width: none; margin: 0; padding: 0; border: 0; }
+      .bar, .jump { display: none; }
+      .stat, .note { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+<main class="sheet">
+  <h1>Tracklist kiến thức</h1>
+  <p class="lead">Tick mục bạn đã biết, hoặc với lộ trình Đức là mục đã xong. Tick được lưu trên trình duyệt này. Sơ đồ gốc là <a href="https://app.xmind.com/OPPEeiLx">Computer Scinece</a>. Các mục ghi “trên sơ đồ” là chữ đang có trong Xmind. Các mục ghi “checklist” là phần tách nhỏ để tick, vì nhánh đó mới có tiêu đề hoặc mới có mục lục.</p>
+  <div class="stats">
+    <div class="stat"><b id="stat-done">0</b><span>Mục đã tick</span></div>
+    <div class="stat"><b id="stat-left">0</b><span>Mục chưa tick</span></div>
+    <div class="stat"><b>8</b><span>Nhánh trên sơ đồ Computer Scinece</span></div>
+    <div class="stat"><b>2</b><span>Track bám plan Đức và tiếng Anh</span></div>
+  </div>
+  <div class="note">
+    <b>Sơ đồ đang nói gì</b>
+    <p>Tám nhánh: DSA, Java, Database, DevOps, Micro và Design pattern, AI, Data Engineer, Quản trị dự án. DSA, Java và Database đã có mindmap con. Nhánh DevOps trỏ tới một file Xmind đang chỉ có một nút “BJJ FLow”. AI, Data Engineer và Quản trị dự án chưa gắn link mindmap. Notion của các nhánh cần đăng nhập workspace Nghien, phiên này chưa vào được.</p>
+    <p>Lời bạn ghi trên sơ đồ: tài liệu thì có, lịch học và đích đến thì chưa. Tracklist này là lớp tick để thấy phần đã biết. Lịch học vẫn theo nhịp trong việc cần làm: tiếng Anh mỗi ngày, DevOps cuối tuần, DSA thứ Năm, system design ngày làm việc, AI thứ Hai và thứ Ba.</p>
+  </div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Tìm mục, ví dụ Kafka, index, APS" />
+    <button type="button" id="only-open">Chỉ mục chưa tick</button>
+    <button type="button" id="clear">Xóa hết tick</button>
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  </div>
+  <nav class="jump" id="jump"></nav>
+  <div id="root"></div>
+</main>
+<script type="application/json" id="data">
+[
+  {
+    "id": "duc",
+    "title": "Lộ trình Đức",
+    "blurb": "Tick khi việc đã xong. Phần này giữ plan thạc sĩ AI mùa hè 2028, không phải môn trên sơ đồ Computer Scinece.",
+    "groups": [
+      {
+        "title": "Việc làm và tiền",
+        "items": [
+          ["duc-job", "Giữ việc đến sau ngày lương 15/01/2028 và sau khi thưởng Tết đã vào tài khoản", "checklist"],
+          ["duc-bonus", "Chưa nộp đơn nghỉ trước khi thưởng Tết nằm trong tài khoản", "checklist"],
+          ["duc-notice", "Nghỉ sau Tết 2028, báo trước 30 ngày theo hợp đồng 3 năm", "checklist"],
+          ["duc-save", "Mỗi tháng vẫn để ra được 15 triệu cho đến khi đủ tài khoản phong tỏa", "checklist"],
+          ["duc-block", "Tài khoản phong tỏa nhận đủ cả năm, khoảng 11.904 euro theo mức năm nộp hồ sơ", "checklist"],
+          ["duc-loan", "Khoản nhà hỗ trợ khoảng 200 triệu chỉ vào lúc mở tài khoản phong tỏa, phần còn lại là tiền của mình", "checklist"]
+        ]
+      },
+      {
+        "title": "Tiếng Anh, APS, GRE",
+        "items": [
+          ["duc-ielts-1", "IELTS Academic trên máy tại Hà Nội khoảng 16/03/2027, mục tiêu overall 5.0, để chẩn đoán Speaking", "checklist"],
+          ["duc-aps-study", "Từ 01/04/2027 đến ngày APS: ôn đúng môn trên bảng điểm đại học, giải thích được bằng tiếng Anh", "checklist"],
+          ["duc-aps", "APS khoảng tháng 5/2027: kiểm tra hồ sơ, phỏng vấn, bài viết ngắn", "checklist"],
+          ["duc-ielts-2", "IELTS chính thức nửa đầu tháng 9/2027, mục tiêu overall 7.0. Không ghép band của hai bài full", "checklist"],
+          ["duc-gre", "GRE sau APS, một lần ngồi: V từ 155, Q từ 165, AWA từ 3.5. ETS 2249 / 0402, thi tại trung tâm", "checklist"],
+          ["duc-map60", "Tự đếm khoảng 60 ECTS lõi của Darmstadt và không nộp phiếu tự đánh giá", "checklist"],
+          ["duc-syllabus", "Xin đề cương chính thức để dịch: Toán, Ngôn ngữ hình thức và Ôtômat, Modeling và Semantics", "checklist"],
+          ["duc-translate", "Bằng, bảng điểm và học bạ có bản dịch công chứng Anh hoặc Đức", "checklist"]
+        ]
+      },
+      {
+        "title": "Hồ sơ mùa hè 2028",
+        "items": [
+          ["duc-thws", "THWS: form đúng học kỳ, điền trên máy, Toán từ 20 tín chỉ và Khoa học máy tính từ 15 tín chỉ theo tên học phần, luận văn, GitHub, APS, IELTS, bằng, bảng điểm, học bạ, hộ chiếu, phí 50 euro", "checklist"],
+          ["duc-tud", "TU Darmstadt: bản sao thường kèm bản dịch, đề cương nếu TUCaN hỏi, GRE gửi trường, tờ bìa TUCaN nếu có thì phải tới trước 15/01/2028", "checklist"],
+          ["duc-rptu", "RPTU Kaiserslautern: bản dịch xong trong tháng 10/2027 vì hạn hồ sơ visa là 31/10/2027", "checklist"],
+          ["duc-hpi", "Potsdam/HPI chỉ nộp nếu bảng điểm khớp các rổ thuật toán, lập trình, toán và hệ thống", "checklist"],
+          ["duc-visa", "Xin visa bằng giấy nhập học THWS trong tháng 1/2028", "checklist"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "en",
+    "title": "Tiếng Anh",
+    "blurb": "Nhịp 98 ngày trong việc cần làm. Tick khi việc đó đã thành việc làm được, không chỉ là ý định.",
+    "groups": [
+      {
+        "title": "Mỗi ngày",
+        "items": [
+          ["en-word", "Ôn từ vựng mỗi ngày", "checklist"],
+          ["en-path", "Đi một path và một dạng câu hỏi mỗi ngày", "checklist"],
+          ["en-am", "Có khung sáng sớm", "checklist"],
+          ["en-pm", "Có khung tối muộn", "checklist"]
+        ]
+      },
+      {
+        "title": "Cuối tuần và nói",
+        "items": [
+          ["en-we", "Cuối tuần học nặng hơn ngày thường", "checklist"],
+          ["en-mock", "Làm mock test", "checklist"],
+          ["en-speak", "Nói theo nhóm hoặc nói được một mạch về việc làm và bài trên bảng điểm", "checklist"],
+          ["en-vocab-repo", "Danh sách 3000 từ trong repo english-learning đã được dùng, không chỉ nằm trên GitHub", "checklist"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dsa",
+    "title": "1. DSA",
+    "blurb": "Mindmap con đã đọc. Trên sơ đồ có khóa học, một mục lục 13 đầu mục, và các đầu mục đó lặp lại ở giữa. Không có mục số 4. Hai sheet “Phân tích độ phức tạp” và “Cấu trúc dữ liệu” mỗi sheet chỉ có Main Topic 1 đến 4, chưa có nội dung. Phần checklist bên dưới là các việc cụ thể để tick “đã biết”.",
+    "links": [
+      ["Mindmap DSA", "https://app.xmind.com/T39G2vQz"],
+      ["Notion", "https://app.notion.com/p/Th-vi-n-t-i-li-u-2394f257a11780be8e88f300ee864543?p=3aa4f257a117803c853bec3913950e00&pm=s"]
+    ],
+    "groups": [
+      {
+        "title": "Đúng chữ trên sơ đồ",
+        "items": [
+          ["dsa-course", "Khóa học", "trên sơ đồ"],
+          ["dsa-chrome", "Group Chrome", "trên sơ đồ"],
+          ["dsa-notion", "Đã mở và dùng được trang tài liệu Notion của DSA", "trên sơ đồ"],
+          ["dsa-status", "Đã có hướng học và tài liệu từ video, lý thuyết, đến trang học. Chưa có lịch và đích", "trên sơ đồ"],
+          ["dsa-toc", "Mục lục các nội dung", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "1. Phân tích độ phức tạp",
+        "items": [
+          ["dsa-1", "Phân tích độ phức tạp", "trên sơ đồ"],
+          ["dsa-1a", "Big-O, Theta, Omega cho thời gian và bộ nhớ", "checklist"],
+          ["dsa-1b", "Phân tích vòng lặp, đệ quy, và chi phí trung bình", "checklist"],
+          ["dsa-1c", "Master theorem cho chia để trị", "checklist"],
+          ["dsa-1d", "Nhìn một đoạn code và nói được độ phức tạp", "checklist"]
+        ]
+      },
+      {
+        "title": "2. Cấu trúc dữ liệu",
+        "items": [
+          ["dsa-2", "Cấu trúc dữ liệu, biết khi nào dùng cấu trúc nào", "trên sơ đồ"],
+          ["dsa-2a", "So được array, list, hash, tree, heap theo tra cứu, chèn, xóa", "checklist"]
+        ]
+      },
+      {
+        "title": "3. Mảng và danh sách liên kết",
+        "items": [
+          ["dsa-3", "Mảng và danh sách liên kết", "trên sơ đồ"],
+          ["dsa-3a", "Mảng tĩnh, mảng động, chèn và xóa ở giữa", "checklist"],
+          ["dsa-3b", "Danh sách liên kết đơn, đôi, vòng", "checklist"],
+          ["dsa-3c", "Two pointers và sliding window", "checklist"]
+        ]
+      },
+      {
+        "title": "5. Ngăn xếp và hàng đợi",
+        "items": [
+          ["dsa-5", "Ngăn xếp và hàng đợi", "trên sơ đồ"],
+          ["dsa-5a", "Stack: dấu ngoặc, duyệt DFS, undo", "checklist"],
+          ["dsa-5b", "Queue và deque: BFS, cửa sổ trượt", "checklist"],
+          ["dsa-5c", "Stack bằng hai queue và queue bằng hai stack", "checklist"]
+        ]
+      },
+      {
+        "title": "6. Bảng băm",
+        "items": [
+          ["dsa-6", "Bảng băm", "trên sơ đồ"],
+          ["dsa-6a", "Hash, bucket, đụng độ, hệ số tải", "checklist"],
+          ["dsa-6b", "Dùng hash để đếm tần suất và tìm cặp", "checklist"]
+        ]
+      },
+      {
+        "title": "7. Cây",
+        "items": [
+          ["dsa-7", "Cây", "trên sơ đồ"],
+          ["dsa-7a", "Duyệt trước, giữa, sau, theo mức", "checklist"],
+          ["dsa-7b", "Cây nhị phân tìm kiếm: tìm, chèn, xóa", "checklist"],
+          ["dsa-7c", "Cây cân bằng ở mức biết vì sao cần, trie, và cha-con trên cây", "checklist"]
+        ]
+      },
+      {
+        "title": "8. Đống",
+        "items": [
+          ["dsa-8", "Đống", "trên sơ đồ"],
+          ["dsa-8a", "Heap nhị phân, đẩy lên, đẩy xuống", "checklist"],
+          ["dsa-8b", "Hàng đợi ưu tiên và lấy top K", "checklist"]
+        ]
+      },
+      {
+        "title": "9. Tìm kiếm",
+        "items": [
+          ["dsa-9", "Tìm kiếm", "trên sơ đồ"],
+          ["dsa-9a", "Tìm nhị phân trên mảng đã sắp", "checklist"],
+          ["dsa-9b", "Biến thể: biên trái, biên phải, tìm trên đáp án", "checklist"]
+        ]
+      },
+      {
+        "title": "10. Phân loại",
+        "items": [
+          ["dsa-10", "Phân loại, tức các thuật toán sắp xếp", "trên sơ đồ"],
+          ["dsa-10a", "Sắp xếp chọn, chèn, nổi bọt và vì sao chúng chậm", "checklist"],
+          ["dsa-10b", "Merge sort và quick sort", "checklist"],
+          ["dsa-10c", "Tính ổn định và khi nào dùng sort của thư viện", "checklist"]
+        ]
+      },
+      {
+        "title": "11. Chia để trị",
+        "items": [
+          ["dsa-11", "Chia để trị", "trên sơ đồ"],
+          ["dsa-11a", "Chia bài toán, giải từng phần, gộp kết quả", "checklist"],
+          ["dsa-11b", "Viết được merge sort hoặc một bài chia để trị khác từ đầu", "checklist"]
+        ]
+      },
+      {
+        "title": "12. Hồi quy",
+        "items": [
+          ["dsa-12", "Đầu mục trên sơ đồ ghi “Hồi quy”, nằm giữa chia để trị và quy hoạch động", "trên sơ đồ"],
+          ["dsa-12a", "Đệ quy: trường hợp dừng, chồng lời gọi, đổi đệ quy thành vòng lặp", "checklist"],
+          ["dsa-12b", "Quay lui: chọn, thử, bỏ chọn, cắt nhánh", "checklist"]
+        ]
+      },
+      {
+        "title": "13. Lập trình động",
+        "items": [
+          ["dsa-13", "Lập trình động", "trên sơ đồ"],
+          ["dsa-13a", "Trùng lời gọi và memo", "checklist"],
+          ["dsa-13b", "Bảng một chiều và hai chiều", "checklist"],
+          ["dsa-13c", "Knapsack, đường đi trên lưới, xâu con chung", "checklist"]
+        ]
+      },
+      {
+        "title": "14. Thuật toán tham lam",
+        "items": [
+          ["dsa-14", "Thuật toán tham lam", "trên sơ đồ"],
+          ["dsa-14a", "Chọn phương án cục bộ và chứng minh được nó đúng", "checklist"],
+          ["dsa-14b", "Phân biệt bài tham lam với bài phải dùng quy hoạch động", "checklist"]
+        ]
+      },
+      {
+        "title": "Đồ thị và nhịp đang học",
+        "items": [
+          ["dsa-g1", "Đồ thị: đỉnh, cạnh, ma trận và danh sách kề", "checklist"],
+          ["dsa-g2", "BFS và DFS, biết khác nhau lúc nào", "checklist"],
+          ["dsa-g3", "Đường đi ngắn không trọng số, Dijkstra, cây khung nhỏ nhất", "checklist"],
+          ["dsa-rhythm", "Thứ Năm một chủ đề, mỗi ngày một bài, commit lên GitHub", "checklist"],
+          ["dsa-day", "Repo dsa-study đã có ngày 1 đến ngày 8. Ngày tiếp theo là ngày 9", "checklist"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "java",
+    "title": "2. Java",
+    "blurb": "Mindmap con có khoảng 90 nút. Checklist dưới đây là các nút đã có chữ. Các ô trống trên sơ đồ như Testing, Main Topic 4, Subtopic 3, Subtopic 4, và một nhánh chỉ ghi “4.” không được đưa vào. Ba lần lặp “Data types” được gộp một mục.",
+    "links": [
+      ["Mindmap Java", "https://app.xmind.com/U2hXvEbN"],
+      ["Notion", "https://app.notion.com/p/Th-vi-n-t-i-li-u-2394f257a11780be8e88f300ee864543?p=3aa4f257a1178076b5c0eac85c7f64d6&pm=s"]
+    ],
+    "groups": [
+      {
+        "title": "Đích bạn ghi trong nhánh Note",
+        "items": [
+          ["jv-note-1", "Hiểu concept", "trên sơ đồ"],
+          ["jv-note-2", "Áp dụng được concept", "trên sơ đồ"],
+          ["jv-note-3", "Đào tạo lại được cho người khác", "trên sơ đồ"],
+          ["jv-note-4", "Viết được code thực tế", "trên sơ đồ"],
+          ["jv-note-5", "Biết best practice", "trên sơ đồ"],
+          ["jv-note-6", "Test và trace bug trên việc thật", "trên sơ đồ"],
+          ["jv-status", "Đã có tài liệu. Chưa có lịch học, roadmap chuẩn, và đích cụ thể", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "Core",
+        "items": [
+          ["jv-env", "JDK, JRE, JVM và classpath", "trên sơ đồ"],
+          ["jv-types", "Kiểu nguyên thủy và kiểu tham chiếu, gồm String và mảng", "trên sơ đồ"],
+          ["jv-string", "String bất biến, String pool, StringBuilder, StringBuffer", "trên sơ đồ"],
+          ["jv-ex", "Throwable, Exception, Error, try-catch-finally, throw, throws, exception tự viết, checked và unchecked", "trên sơ đồ"],
+          ["jv-new", "Tính năng mới của các bản Java mình đang dùng", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "OOP",
+        "items": [
+          ["jv-obj", "Class, object, state, behavior", "trên sơ đồ"],
+          ["jv-member", "Field, method, constructor, static và instance", "trên sơ đồ"],
+          ["jv-enc", "Đóng gói và access modifier", "trên sơ đồ"],
+          ["jv-inh", "Kế thừa, extends, super, override", "trên sơ đồ"],
+          ["jv-poly", "Overload và override, upcast, downcast", "trên sơ đồ"],
+          ["jv-abs", "Abstract class, interface, default method và static method", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "Collection và generic",
+        "items": [
+          ["jv-col-basic", "Array, ArrayList, HashSet, HashMap ở mức dùng được", "trên sơ đồ"],
+          ["jv-list", "ArrayList và LinkedList", "trên sơ đồ"],
+          ["jv-set", "HashSet, LinkedHashSet, TreeSet", "trên sơ đồ"],
+          ["jv-map", "HashMap: hash, bucket, đụng độ, treeify. Thêm LinkedHashMap và TreeMap", "trên sơ đồ"],
+          ["jv-sort", "Comparable và Comparator", "trên sơ đồ"],
+          ["jv-gen", "Generic, bounded type, wildcard, type erasure", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "I/O, tuần tự hóa, test",
+        "items": [
+          ["jv-io", "Byte stream, character stream, buffered reader và writer", "trên sơ đồ"],
+          ["jv-ser", "Serializable, serialVersionUID, transient", "trên sơ đồ"],
+          ["jv-junit", "JUnit 5", "trên sơ đồ"],
+          ["jv-mockito", "Mockito", "trên sơ đồ"],
+          ["jv-clean", "Clean code, refactor, SOLID", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "Luồng",
+        "items": [
+          ["jv-thread", "Tạo thread bằng Thread và Runnable", "trên sơ đồ"],
+          ["jv-state", "NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED", "trên sơ đồ"],
+          ["jv-sync", "Critical section, synchronized, monitor", "trên sơ đồ"],
+          ["jv-vol", "volatile và thread safety", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "Spring",
+        "items": [
+          ["jv-ioc", "IoC, dependency injection, vòng đời bean và scope", "trên sơ đồ"],
+          ["jv-aop", "Aspect, join point, pointcut, advice", "trên sơ đồ"],
+          ["jv-boot", "Auto-configuration, starter, file cấu hình, Actuator", "trên sơ đồ"],
+          ["jv-mvc", "REST, mapping, ResponseEntity, ControllerAdvice", "trên sơ đồ"],
+          ["jv-webflux", "Spring MVC và WebFlux, biết mỗi cái chạy kiểu gì", "trên sơ đồ"],
+          ["jv-sec", "Spring Security, OAuth2, JWT, phân quyền", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "ORM",
+        "items": [
+          ["jv-jdbc", "JDBC", "trên sơ đồ"],
+          ["jv-pool", "HikariCP", "trên sơ đồ"],
+          ["jv-jpa", "Entity, bảng, quan hệ, lazy, eager, cascade, cách fetch", "trên sơ đồ"],
+          ["jv-n1", "N+1, Spring Data, JPQL, native query, Specification", "trên sơ đồ"],
+          ["jv-tx", "Transactional, propagation, isolation", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "Kiến trúc và hệ phân tán",
+        "items": [
+          ["jv-kafka", "Kafka và RabbitMQ: producer, consumer, topic, queue", "trên sơ đồ"],
+          ["jv-redis", "Redis và Spring Cache", "trên sơ đồ"],
+          ["jv-micro", "Service discovery, API gateway, trace phân tán, circuit breaker", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "JVM, GC, concurrency sâu",
+        "items": [
+          ["jv-classloader", "ClassLoader và JIT, interpreter, tiered compilation", "trên sơ đồ"],
+          ["jv-mem", "Heap, Eden, Survivor, Old, Metaspace, stack frame", "trên sơ đồ"],
+          ["jv-jmm", "Happens-before, memory barrier, reordering, false sharing", "trên sơ đồ"],
+          ["jv-gc-algo", "Mark-sweep-compact, generational, stop-the-world", "trên sơ đồ"],
+          ["jv-gc-impl", "G1, ZGC, Shenandoah, Parallel GC", "trên sơ đồ"],
+          ["jv-gc-tune", "Đọc GC log, heap dump, thread dump, OOM, cờ -Xms -Xmx", "trên sơ đồ"],
+          ["jv-juc", "ReentrantLock, ReadWriteLock, StampedLock, Semaphore, CountDownLatch, CyclicBarrier", "trên sơ đồ"],
+          ["jv-atomic", "Atomic và CAS", "trên sơ đồ"],
+          ["jv-cmap", "ConcurrentHashMap, CopyOnWriteArrayList, BlockingQueue", "trên sơ đồ"],
+          ["jv-loom", "Virtual thread, structured concurrency, scoped value, fork/join", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "I/O hiệu năng và bytecode",
+        "items": [
+          ["jv-nio", "NIO: selector, channel, buffer, I/O bất đồng bộ", "trên sơ đồ"],
+          ["jv-offheap", "Off-heap, Unsafe, Foreign Function và Memory API", "trên sơ đồ"],
+          ["jv-jmh", "JMH", "trên sơ đồ"],
+          ["jv-jfr", "JFR, JMC, async-profiler, VisualVM", "trên sơ đồ"],
+          ["jv-byte", "Bytecode và invokedynamic", "trên sơ đồ"],
+          ["jv-agent", "Annotation processing, instrumentation, Java agent", "trên sơ đồ"],
+          ["jv-graal", "GraalVM native image và AOT", "trên sơ đồ"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "db",
+    "title": "3. Database",
+    "blurb": "Mindmap con có bốn tầng: cơ bản, nâng cao, deep internals, kiến trúc và scale. Các bài tập trên sơ đồ cũng là mục để tick khi đã làm. Nút Notion của nhánh này có kèm kênh YouTube tranquochuywecommit.",
+    "links": [
+      ["Mindmap Database", "https://app.xmind.com/wgzEGbrH"],
+      ["Notion", "https://app.notion.com/p/Th-vi-n-t-i-li-u-2394f257a11780be8e88f300ee864543?p=3aa4f257a11780d39b71d64c78533c16&pm=s"],
+      ["YouTube", "https://www.youtube.com/@tranquochuywecommit"]
+    ],
+    "groups": [
+      {
+        "title": "Cơ bản",
+        "items": [
+          ["db-erd", "ERD, khóa chính, khóa ngoại, 1NF đến 3NF, denormalize", "trên sơ đồ"],
+          ["db-sql", "DDL, DML, SELECT, JOIN, GROUP BY, HAVING, subquery", "trên sơ đồ"],
+          ["db-tx", "BEGIN, COMMIT, ROLLBACK", "trên sơ đồ"],
+          ["db-btree", "B-tree index và vì sao nó tìm nhanh", "trên sơ đồ"],
+          ["db-pg", "Đã cài PostgreSQL hoặc chạy bằng Docker", "trên sơ đồ"],
+          ["db-model", "Đã thiết kế mô hình cho một app thật, ví dụ bán hàng hoặc hồ sơ bệnh viện", "trên sơ đồ"],
+          ["db-join", "Viết được join 4 đến 5 bảng và một câu thống kê", "trên sơ đồ"],
+          ["db-gui", "Dùng được DBeaver hoặc pgAdmin", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "Nâng cao",
+        "items": [
+          ["db-window", "Window function: ROW_NUMBER, RANK, LAG, LEAD", "trên sơ đồ"],
+          ["db-cte", "CTE và truy vấn đệ quy", "trên sơ đồ"],
+          ["db-proc", "Stored procedure, trigger, view, materialized view", "trên sơ đồ"],
+          ["db-explain", "Đọc EXPLAIN ANALYZE", "trên sơ đồ"],
+          ["db-idx", "B-tree, hash, GIN, GiST, index ghép, partial index", "trên sơ đồ"],
+          ["db-join-algo", "Nested loop, hash join, merge join", "trên sơ đồ"],
+          ["db-wal", "WAL, buffer pool, page", "trên sơ đồ"],
+          ["db-mvcc", "MVCC, isolation, deadlock", "trên sơ đồ"],
+          ["db-backup", "Backup vật lý và logic, PITR, restore được", "trên sơ đồ"],
+          ["db-rbac", "Phân quyền, mã hóa lúc nằm và lúc truyền", "trên sơ đồ"],
+          ["db-big", "Đã có bảng khoảng 10 đến 50 triệu dòng và đã tối ưu một câu chậm bằng index", "trên sơ đồ"],
+          ["db-dead", "Đã gây và gỡ một deadlock", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "Bên trong engine",
+        "items": [
+          ["db-lock", "Lock manager, mô hình thread hoặc process của engine", "trên sơ đồ"],
+          ["db-io", "Page cache và direct I/O", "trên sơ đồ"],
+          ["db-lsm", "LSM-tree và lúc B+ tree tách page", "trên sơ đồ"],
+          ["db-cap", "Ước lượng CPU, RAM, SSD, IOPS theo QPS và dữ liệu tăng", "trên sơ đồ"],
+          ["db-cloud", "Chi phí RDS, Aurora hoặc Cloud SQL", "trên sơ đồ"],
+          ["db-fire", "Debug khi CPU hoặc RAM đầy, pool cạn, I/O wait cao", "trên sơ đồ"],
+          ["db-src", "Đã đọc một phần source PostgreSQL, Redis hoặc SQLite về bộ nhớ hoặc storage", "trên sơ đồ"],
+          ["db-book", "Đã đọc sách internals hoặc SQL Performance Explained gắn với phase sql-learning", "trên sơ đồ"]
+        ]
+      },
+      {
+        "title": "Scale",
+        "items": [
+          ["db-repl", "Replication đồng bộ và bất đồng bộ, read replica", "trên sơ đồ"],
+          ["db-fail", "Master-replica và failover, Patroni hoặc Orchestrator", "trên sơ đồ"],
+          ["db-part", "Partition range, hash, list", "trên sơ đồ"],
+          ["db-shard", "Sharding và consistent hashing", "trên sơ đồ"],
+          ["db-redis", "Redis cho cache", "trên sơ đồ"],
+          ["db-mongo", "MongoDB", "trên sơ đồ"],
+          ["db-cass", "Cassandra", "trên sơ đồ"],
+          ["db-neo", "Neo4j", "trên sơ đồ"],
+          ["db-vec", "pgvector hoặc Milvus", "trên sơ đồ"],
+          ["db-distsql", "CockroachDB hoặc TiDB", "trên sơ đồ"],
+          ["db-olap", "OLTP và OLAP, star schema, snowflake schema", "trên sơ đồ"],
+          ["db-col", "ClickHouse, BigQuery hoặc Snowflake", "trên sơ đồ"],
+          ["db-cdc", "CDC với Debezium", "trên sơ đồ"],
+          ["db-cluster", "Đã dựng PostgreSQL 1 primary và 2 replica bằng Docker Compose", "trên sơ đồ"],
+          ["db-zero", "Đổi cột trên bảng lớn mà app không phải dừng", "trên sơ đồ"],
+          ["db-pipe", "Một đường CDC từ OLTP sang Elasticsearch hoặc kho dữ liệu", "trên sơ đồ"],
+          ["db-shop", "Phase ShopMini trong sql-learning đã chạy schema và seed", "checklist"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "devops",
+    "title": "4. DevOps",
+    "blurb": "Trên sơ đồ lớn: đã có tài liệu, chưa có best practice, chưa có lộ trình, chưa có đích chứng chỉ. Link mindmap đang mở ra file tên BJJ, sheet “BJJ FLow”, một nút, không có nội dung DevOps. Checklist này lấy từ việc cần làm, repo eks-cicd và platform-lab.",
+    "links": [
+      ["Mindmap đang gắn", "https://app.xmind.com/rcqjnzLP"],
+      ["Notion DevOps", "https://app.notion.com/p/Devops-3aa4f257a117800c9239fa235fca8973?source=copy_link"],
+      ["Thư viện", "https://app.notion.com/p/Th-vi-n-t-i-li-u-2394f257a11780be8e88f300ee864543?p=3aa4f257a1178009acf7f78092189851&pm=s"]
+    ],
+    "groups": [
+      {
+        "title": "Nhịp",
+        "items": [
+          ["do-read", "Ngày làm việc: đọc tài liệu và làm task DevOps đang có", "checklist"],
+          ["do-we", "Cuối tuần mới là lúc dựng lab", "checklist"],
+          ["do-flow", "Đã đi một vòng CI/CD của việc đang làm", "checklist"],
+          ["do-net", "Nói được một sự cố network trong lab hoặc trong việc, và cách xử lý", "checklist"],
+          ["do-cursor", "Dùng Cursor dựng lab từ issue và video Đức Anh, có ghi lại lệnh đã chạy", "checklist"],
+          ["do-cert", "Đã chọn một đích chứng chỉ, hoặc đã quyết định chưa thi chứng chỉ", "checklist"]
+        ]
+      },
+      {
+        "title": "EKS cuối tuần",
+        "items": [
+          ["do-docker", "Docker và Docker Compose", "checklist"],
+          ["do-gh", "GitHub Actions", "checklist"],
+          ["do-tf", "Terraform", "checklist"],
+          ["do-eks", "EKS", "checklist"],
+          ["do-argo", "Argo CD", "checklist"],
+          ["do-ecr", "ECR", "checklist"],
+          ["do-nexus", "Nexus", "checklist"],
+          ["do-sonar", "SonarQube", "checklist"],
+          ["do-trivy", "Trivy", "checklist"],
+          ["do-kyverno", "Kyverno", "checklist"],
+          ["do-falco", "Falco", "checklist"],
+          ["do-prom", "Prometheus", "checklist"],
+          ["do-cost", "Biết tắt tài nguyên AWS sau buổi lab và có cảnh báo billing", "checklist"]
+        ]
+      },
+      {
+        "title": "Platform lab tại nhà",
+        "items": [
+          ["do-p0", "P0: RAM, Ubuntu Server, SSH key, IP giữ chỗ, mount /data", "checklist"],
+          ["do-p1", "P1 đến P4: host, CA, Traefik, Gitea Actions, Argo CD, một app mẫu Synced và Healthy", "checklist"],
+          ["do-p5", "P5 đến P10: Vault, quan sát, service mẫu, quality gate, canary, backup", "checklist"],
+          ["do-gitops", "Luồng push, CI, registry, đổi tag GitOps, Argo CD, k3s", "checklist"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pattern",
+    "title": "5. Micro và Design pattern",
+    "blurb": "Sơ đồ chỉ có Notion, dòng “học khóa học và đọc tài liệu”, và ghi chú: có tài liệu, chưa có lộ trình, chưa có đích. Không có mindmap con. Checklist là các pattern và bài system design để tick khi đã giải thích được bằng một ví dụ của mình.",
+    "links": [
+      ["Notion", "https://app.notion.com/p/Th-vi-n-t-i-li-u-2394f257a11780be8e88f300ee864543?p=3aa4f257a117802e94cdc07c0d958de5&pm=s"]
+    ],
+    "groups": [
+      {
+        "title": "Nhịp system design",
+        "items": [
+          ["sd-day", "Mỗi ngày làm việc: một chủ đề từ khóa học, tài liệu, và một demo Cursor có test", "checklist"],
+          ["sd-primer", "Đọc system-design-primer như mục lục, rồi mới đi vào một bài", "checklist"]
+        ]
+      },
+      {
+        "title": "Pattern hướng đối tượng",
+        "items": [
+          ["p-create", "Factory, abstract factory, builder, singleton", "checklist"],
+          ["p-struct", "Adapter, facade, decorator, proxy, composite", "checklist"],
+          ["p-behav", "Strategy, observer, command, template method, chain of responsibility", "checklist"],
+          ["p-solid", "SOLID gắn với một đoạn code mình đã sửa", "checklist"]
+        ]
+      },
+      {
+        "title": "Microservice",
+        "items": [
+          ["p-split", "Khi nào tách service và khi nào giữ một app", "checklist"],
+          ["p-api", "API gateway và hợp đồng API", "checklist"],
+          ["p-data", "Mỗi service một dữ liệu, không chia chung bảng", "checklist"],
+          ["p-sync", "Gọi đồng bộ và saga hoặc outbox cho việc bất đồng bộ", "checklist"],
+          ["p-idem", "Idempotency", "checklist"],
+          ["p-cb", "Timeout, retry, circuit breaker", "checklist"],
+          ["p-obs", "Log, metric, trace cho một request đi qua nhiều service", "checklist"]
+        ]
+      },
+      {
+        "title": "Bài thiết kế",
+        "items": [
+          ["sd-scale", "Scale đọc, scale ghi, cache, hàng đợi", "checklist"],
+          ["sd-consist", "Consistency và availability, nói được trade-off của một bài", "checklist"],
+          ["sd-url", "Rút gọn URL hoặc một bài tương đương, có ước lượng lưu trữ", "checklist"],
+          ["sd-feed", "Bảng tin hoặc một bài đọc nhiều ghi nhiều", "checklist"],
+          ["sd-chat", "Chat hoặc thông báo, có hàng đợi", "checklist"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "title": "6. AI",
+    "blurb": "Sơ đồ ghi: có tài liệu, lộ trình cơ bản, chưa rõ, chưa có đích. Có chữ Mindmap và Link tài liệu nhưng không có URL. Checklist dưới đây là các mảng cần tick trước và trong thạc sĩ AI, cộng nhịp thứ Hai, thứ Ba và cuối tuần.",
+    "links": [
+      ["Notion", "https://app.notion.com/p/Th-vi-n-t-i-li-u-2394f257a11780be8e88f300ee864543?p=3aa4f257a11780268dedcc3e5fca402b&pm=s"]
+    ],
+    "groups": [
+      {
+        "title": "Nhịp",
+        "items": [
+          ["ai-mo", "Thứ Hai và thứ Ba có một khối AI", "checklist"],
+          ["ai-we", "Cuối tuần xem khóa video", "checklist"],
+          ["ai-cert", "Chứng chỉ đang học, ghi tên được", "checklist"],
+          ["ai-blog", "Đọc và ghi lại một bài về AI agent", "checklist"]
+        ]
+      },
+      {
+        "title": "Nền",
+        "items": [
+          ["ai-la", "Đại số tuyến tính đủ để đọc một lớp mạng: vector, ma trận, nhân", "checklist"],
+          ["ai-prob", "Xác suất: phân phối, kỳ vọng, Bayes ở mức đọc công thức", "checklist"],
+          ["ai-opt", "Gradient và vì sao hàm lỗi giảm", "checklist"]
+        ]
+      },
+      {
+        "title": "Học máy",
+        "items": [
+          ["ai-sup", "Hồi quy và phân loại có giám sát", "checklist"],
+          ["ai-eval", "Train, validation, test, overfitting, precision, recall", "checklist"],
+          ["ai-tree", "Cây quyết định và ensemble ở mức biết chúng học kiểu gì", "checklist"],
+          ["ai-cluster", "Phân cụm không giám sát", "checklist"]
+        ]
+      },
+      {
+        "title": "Mạng và mô hình ngôn ngữ",
+        "items": [
+          ["ai-nn", "Mạng nơ-ron: lớp, activation, backpropagation ở mức kể được", "checklist"],
+          ["ai-cnn", "CNN cho ảnh, RNN cho chuỗi, biết mỗi cái dùng khi nào", "checklist"],
+          ["ai-tr", "Transformer: attention, token, context", "checklist"],
+          ["ai-llm", "LLM: prompt, context window, temperature, hallucination", "checklist"],
+          ["ai-rag", "RAG: cắt tài liệu, embedding, truy hồi, đưa vào prompt. Đã chạy kotaemon với một file của mình", "checklist"],
+          ["ai-agent", "Agent: tool, vòng lập kế hoạch, và chỗ nó sai", "checklist"],
+          ["ai-eval2", "Đánh giá một pipeline RAG bằng một bộ câu hỏi có đáp án", "checklist"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "de",
+    "title": "7. Data Engineer",
+    "blurb": "Nhánh trên sơ đồ chưa có ghi chú. Bên trong chỉ có một nút chữ “3”. Checklist lấy từ các nhóm trong repo awesome-data-engineering và từ tầng scale của mindmap Database. Tick khi nói được tool đó làm việc gì.",
+    "groups": [
+      {
+        "title": "Đường dữ liệu",
+        "items": [
+          ["de-ingest", "Ingestion: đưa dữ liệu từ nguồn vào", "checklist"],
+          ["de-batch", "Xử lý theo lô", "checklist"],
+          ["de-stream", "Xử lý theo dòng", "checklist"],
+          ["de-flow", "Workflow và lịch chạy pipeline", "checklist"],
+          ["de-lake", "Data lake và định dạng file cột hoặc hàng", "checklist"],
+          ["de-wh", "Kho dữ liệu và schema hình sao", "checklist"],
+          ["de-cdc", "CDC từ database ứng dụng sang nơi phân tích", "checklist"],
+          ["de-qa", "Test và kiểm tra chất lượng dữ liệu", "checklist"]
+        ]
+      },
+      {
+        "title": "Nhóm tool trong repo",
+        "items": [
+          ["de-db", "Nhóm database", "checklist"],
+          ["de-fs", "Filesystem và serialize", "checklist"],
+          ["de-dash", "Dashboard", "checklist"],
+          ["de-elk", "ELK", "checklist"],
+          ["de-mon", "Monitoring và profiling", "checklist"],
+          ["de-set", "Dataset mẫu", "checklist"],
+          ["de-one", "Đã chạy một ví dụ nhỏ của một tool, rồi mới sang tool khác", "checklist"]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pm",
+    "title": "8. Quản trị dự án",
+    "blurb": "Sơ đồ có ba nút con trống: Notion, Mindmap, Link tài liệu. Chưa có URL. Checklist là phần một kỹ sư cần tự làm được trong dự án, để tick khi đã làm trên việc thật.",
+    "groups": [
+      {
+        "title": "Việc trong sprint",
+        "items": [
+          ["pm-goal", "Viết được mục tiêu của một đợt việc trong vài câu", "checklist"],
+          ["pm-split", "Chia việc thành các phần giao được và có định nghĩa xong", "checklist"],
+          ["pm-est", "Ước lượng và nói được phần chưa chắc", "checklist"],
+          ["pm-risk", "Ghi rủi ro và việc sẽ làm nếu rủi ro xảy ra", "checklist"],
+          ["pm-stake", "Biết ai quyết, ai dùng, ai bị ảnh hưởng", "checklist"],
+          ["pm-status", "Báo trạng thái: xong gì, kẹt gì, cần gì", "checklist"]
+        ]
+      },
+      {
+        "title": "Chất lượng bàn giao",
+        "items": [
+          ["pm-scope", "Giữ phạm vi, ghi lại khi phạm vi đổi", "checklist"],
+          ["pm-review", "Review code hoặc review thiết kế có tiêu chí", "checklist"],
+          ["pm-retro", "Sau một đợt, ghi một việc giữ và một việc đổi", "checklist"],
+          ["pm-doc", "Người khác đọc ghi chú của mình là làm tiếp được", "checklist"]
+        ]
+      }
+    ]
+  }
+]
+</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const KEY = "tracklist-kien-thuc-v1";
+const root = document.getElementById("root");
+const jump = document.getElementById("jump");
+const q = document.getElementById("q");
+const onlyOpen = document.getElementById("only-open");
+const statDone = document.getElementById("stat-done");
+const statLeft = document.getElementById("stat-left");
+const meter = document.getElementById("meter");
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+  catch (e) { return {}; }
+}
+function save(state) {
+  localStorage.setItem(KEY, JSON.stringify(state));
+}
+
+jump.innerHTML = DATA.map(s => `<a href="#${s.id}">${s.title}</a>`).join("");
+
+let state = load();
+for (const section of DATA) {
+  const sec = document.createElement("section");
+  sec.className = "block";
+  sec.id = section.id;
+  const links = (section.links || []).map(([name, href]) => `<a href="${href}">${name}</a>`).join("");
+  sec.innerHTML = `<div class="head"><h2>${section.title}</h2><span class="count" data-count="${section.id}"></span></div><p class="blurb">${section.blurb}</p>`;
+  for (const group of section.groups) {
+    const h = document.createElement("h3");
+    h.textContent = group.title;
+    sec.appendChild(h);
+    for (const [id, text, tag] of group.items) {
+      const label = document.createElement("label");
+      label.className = "item";
+      label.dataset.text = (group.title + " " + text).toLowerCase();
+      label.innerHTML = `<input type="checkbox" data-id="${id}"><span class="txt"></span><span class="tag"></span>`;
+      label.querySelector(".txt").textContent = text;
+      label.querySelector(".tag").textContent = tag;
+      const box = label.querySelector("input");
+      box.checked = !!state[id];
+      label.classList.toggle("done", box.checked);
+      box.addEventListener("change", () => {
+        state[id] = box.checked;
+        if (!box.checked) delete state[id];
+        save(state);
+        label.classList.toggle("done", box.checked);
+        paint();
+      });
+      sec.appendChild(label);
+    }
+  }
+  if (links) {
+    const p = document.createElement("p");
+    p.className = "links";
+    p.innerHTML = links;
+    sec.appendChild(p);
+  }
+  root.appendChild(sec);
+}
+
+function allBoxes() {
+  return [...document.querySelectorAll(".item input")];
+}
+function paint() {
+  const boxes = allBoxes();
+  const visible = boxes.filter(b => b.closest(".item").style.display !== "none");
+  const done = boxes.filter(b => b.checked).length;
+  statDone.textContent = String(done);
+  statLeft.textContent = String(boxes.length - done);
+  meter.style.width = boxes.length ? (done / boxes.length * 100) + "%" : "0";
+  for (const section of DATA) {
+    const own = [...document.querySelectorAll(`#${section.id} .item input`)];
+    const n = own.filter(b => b.checked).length;
+    document.querySelector(`[data-count="${section.id}"]`).textContent = n + " / " + own.length;
+  }
+}
+function applyFilter() {
+  const text = q.value.trim().toLowerCase();
+  const openOnly = onlyOpen.classList.contains("on");
+  for (const item of document.querySelectorAll(".item")) {
+    const box = item.querySelector("input");
+    const hit = !text || item.dataset.text.includes(text);
+    const open = !openOnly || !box.checked;
+    item.style.display = hit && open ? "" : "none";
+  }
+  for (const h of document.querySelectorAll("h3")) {
+    let n = h.nextElementSibling;
+    let any = false;
+    while (n && n.tagName !== "H3" && !n.classList.contains("links")) {
+      if (n.classList.contains("item") && n.style.display !== "none") any = true;
+      n = n.nextElementSibling;
+    }
+    h.style.display = any ? "" : "none";
+  }
+  for (const sec of document.querySelectorAll("section.block")) {
+    const any = [...sec.querySelectorAll(".item")].some(el => el.style.display !== "none");
+    sec.style.display = any ? "" : "none";
+  }
+  paint();
+}
+q.addEventListener("input", applyFilter);
+onlyOpen.addEventListener("click", () => {
+  onlyOpen.classList.toggle("on");
+  applyFilter();
+});
+document.getElementById("clear").addEventListener("click", () => {
+  if (!confirm("Xóa mọi tick trên trình duyệt này?")) return;
+  state = {};
+  save(state);
+  for (const box of allBoxes()) {
+    box.checked = false;
+    box.closest(".item").classList.remove("done");
+  }
+  applyFilter();
+});
+applyFilter();
+</script>
+</body>
+</html>

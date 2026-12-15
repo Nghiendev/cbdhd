@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>system-design-primer</title>
+  <style>
+    @page { size: A4; margin: 12mm 12mm 14mm; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: #1c2430; font-size: 10.5pt; line-height: 1.5; background: #e7edf2; }
+    .sheet { max-width: 980px; margin: 28px auto 48px; padding: 32px 36px 36px; background: #fff; border: 1px solid #d5dee6; border-radius: 12px; }
+    h1 { font-size: 22pt; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 6px; color: #16324a; }
+    h2 { font-size: 13pt; font-weight: 650; margin: 18px 0 10px; color: #16324a; }
+    p { margin: 0; }
+    a { color: #1f4b6e; }
+    .lead { color: #4d5b68; margin: 0 0 16px; }
+    .back { display: inline-block; margin-bottom: 10px; font-size: 9.5pt; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { border: 1px solid #d5dee6; border-top: 3px solid #1f4b6e; background: #f7fafc; border-radius: 8px; padding: 9px 10px 10px; }
+    .stat b { display: block; font-size: 12pt; font-weight: 650; color: #16324a; }
+    .stat span { display: block; color: #4d5b68; font-size: 8.5pt; margin-top: 3px; line-height: 1.35; }
+    .note { border: 1px solid #d5dee6; border-left: 4px solid #1f4b6e; background: #f4f8fb; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+    .note b { display: block; margin-bottom: 3px; color: #16324a; }
+    .note p + p { margin-top: 4px; }
+    .phase { display: grid; grid-template-columns: 168px 1fr; column-gap: 28px; padding: 14px 4px 14px 8px; border-top: 1px solid #e3eaf0; break-inside: avoid; }
+    .when { padding-left: 22px; font-weight: 650; color: #16324a; line-height: 1.35; position: relative; }
+    .when::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 8px; height: 8px; border-radius: 50%; background: #1f4b6e; box-shadow: 0 0 0 3px #e7f0f7; }
+    .task b { display: block; margin-bottom: 4px; color: #16324a; }
+    .task p + p { margin-top: 4px; }
+    .rhythm { margin-top: 8px; padding-top: 6px; border-top: 1px dashed #d5dee6; font-weight: 650; color: #1f4b6e; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { display: block; border: 1px solid #d5dee6; background: #f7fafc; border-radius: 8px; padding: 12px 14px; text-decoration: none; color: inherit; }
+    .card b { display: block; color: #16324a; margin-bottom: 4px; }
+    .card span { color: #4d5b68; }
+    @media print {
+      body { background: #fff; }
+      .sheet { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; }
+      .stat, .note, .card { background: #fff; }
+      .when::before { box-shadow: none; }
+    }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <a class="back" href="index.html">Tất cả repo</a>
+  <h1>system-design-primer</h1>
+  <p class="lead">Mục lục học thiết kế hệ thống lớn và phỏng vấn. Repo: <a href="https://github.com/Nghiendev/system-design-primer">Nghiendev/system-design-primer</a>.</p>
+  <div class="stats"><div class="stat"><b>Mục lục</b><span>Concept và link, không phải một khóa đóng</span></div><div class="stat"><b>Scalability</b><span>Chủ đề bạn đã hỏi riêng</span></div><div class="stat"><b>Mỗi ngày</b><span>Học ở công ty, demo phải có test</span></div><div class="stat"><b>Phỏng vấn</b><span>Một phần của vòng kỹ thuật</span></div></div>
+  <div class="note"><b>Repo này là gì</b><p>Bạn hỏi repo làm gì, phần scalability nói gì, và liệu repo chỉ liệt kê concept.</p><p>Đúng với câu cuối: đây là danh sách có tổ chức. Mỗi mục có giải thích ngắn và link tài liệu. Nó dùng để biết mình chưa học mục nào, rồi mới đọc sâu.</p><p>Phần scalability nói về tăng tải: thêm máy, cache, cơ sở dữ liệu, hàng đợi, và các giới hạn khi một máy không còn đủ.</p></div>
+  <h2>Việc còn lại</h2><section class="phase"><div class="when">Mỗi ngày</div><div class="task"><b>Một mục</b><p>Chọn một mục trong README. Đọc phần giải thích trong repo và một link đi kèm.</p><p>Dùng Cursor làm một demo nhỏ của mục đó. Demo phải có test.</p><p class="rhythm">Khớp mục system design trong note việc cần làm.</p></div></section><section class="phase"><div class="when">Scalability</div><div class="task"><b>Bốn câu phải nói được</b><p>Một máy hết chỗ thì thêm gì trước: cache, replica đọc, hay tách dịch vụ.</p><p>Điểm nghẽn thường nằm ở database và mạng, không chỉ ở CPU.</p><p class="rhythm">Viết bốn câu này bằng lời của mình trước khi sang mục kế.</p></div></section>
+</main>
+</body>
+</html>
