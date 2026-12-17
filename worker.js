@@ -1,4 +1,4 @@
-const ORIGIN_PREFIX = "https://nghiendev.github.io/lo-trinh-thac-si-ai-duc";
+const ORIGIN_PREFIX = "https://nghiendev.github.io/cbdhd";
 
 export default {
   async fetch(request) {
